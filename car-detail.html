@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - AutoHub</title>
+    <link rel="stylesheet" href="styles/car-detail.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Auto<span>Hub</span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all-cars.html">All Cars</a></li>
+                <li><a href="categories.html">Categories</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon">
+                    <a href="cart.html">🛒</a>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="login.html"><button class="nav-btn" id="authBtn">Login</button></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car Detail Section -->
+    <section>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / 
+            <a href="all-cars.html">All Cars</a> / 
+            <span id="carName"></span>
+        </div>
+        <div class="car-detail" id="carDetailContent">
+            <!-- Content will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AutoHub. All rights reserved.</p>
+        <p>Premium Car Dealership | Contact: info@autohub.com | Phone: (555) 123-4567</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const carId = parseInt(urlParams.get('id'));
+            displayCarDetail(carId);
+            updateCartCount();
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

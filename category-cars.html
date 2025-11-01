@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Cars - AutoHub</title>
+    <link rel="stylesheet" href="styles/category-cars.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Auto<span>Hub</span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all-cars.html">All Cars</a></li>
+                <li><a href="categories.html">Categories</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon">
+                    <a href="cart.html">🛒</a>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="login.html"><button class="nav-btn" id="authBtn">Login</button></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Cars Section -->
+    <section>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / 
+            <a href="categories.html">Categories</a> / 
+            <span id="currentCategory"></span>
+        </div>
+        <h2 class="section-title" id="categoryTitle"></h2>
+        <div class="cars-grid" id="categoryCarsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AutoHub. All rights reserved.</p>
+        <p>Premium Car Dealership | Contact: info@autohub.com | Phone: (555) 123-4567</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            displayCategoryCars(type);
+            updateCartCount();
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

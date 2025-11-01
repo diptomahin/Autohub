@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoHub - Premium Car Dealership</title>
+    <link rel="stylesheet" href="styles/home.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Auto<span>Hub</span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all-cars.html">All Cars</a></li>
+                <li><a href="categories.html">Categories</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon">
+                    <a href="cart.html">🛒</a>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="login.html"><button class="nav-btn" id="authBtn">Login</button></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div class="hero-carousel">
+        <div class="carousel-slide active" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&auto=format&fit=crop'); background-size: cover; background-position: center;">
+            <div class="carousel-content">
+                <h1>Find Your Dream Car</h1>
+                <p>Premium vehicles at unbeatable prices</p>
+                <a href="all-cars.html"><button class="carousel-btn">Browse Collection</button></a>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1920&auto=format&fit=crop'); background-size: cover; background-position: center;">
+            <div class="carousel-content">
+                <h1>Electric Revolution</h1>
+                <p>Experience the future of driving</p>
+                <a href="category-cars.html?type=electric"><button class="carousel-btn">View Electric</button></a>
+            </div>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&auto=format&fit=crop'); background-size: cover; background-position: center;">
+            <div class="carousel-content">
+                <h1>Luxury Redefined</h1>
+                <p>Where comfort meets performance</p>
+                <a href="category-cars.html?type=sedan"><button class="carousel-btn">View Sedans</button></a>
+            </div>
+        </div>
+        <div class="carousel-indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+        </div>
+    </div>
+
+    <!-- Featured Cars -->
+    <section id="featuredCars">
+        <h2 class="section-title">Featured Cars</h2>
+        <div class="cars-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Amazing service! Found my dream car at an incredible price. The team was professional and helpful throughout."</p>
+                <div class="reviewer">- Sarah Johnson</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Best car buying experience ever. No pressure, just excellent service and quality vehicles."</p>
+                <div class="reviewer">- Michael Chen</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Highly recommend! They went above and beyond to ensure I got exactly what I wanted."</p>
+                <div class="reviewer">- Emily Rodriguez</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email CTA -->
+    <section class="cta">
+        <h2>Get Exclusive Deals</h2>
+        <p>Subscribe to our newsletter for the latest offers and new arrivals</p>
+        <form class="cta-form" onsubmit="return handleSubscribe(event)">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AutoHub. All rights reserved.</p>
+        <p>Premium Car Dealership | Contact: info@autohub.com | Phone: (555) 123-4567</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize featured cars on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            displayFeaturedCars();
+            updateCartCount();
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

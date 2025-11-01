@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Cars - AutoHub</title>
+    <link rel="stylesheet" href="styles/all-cars.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Auto<span>Hub</span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all-cars.html" class="active">All Cars</a></li>
+                <li><a href="categories.html">Categories</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon">
+                    <a href="cart.html">🛒</a>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="login.html"><button class="nav-btn" id="authBtn">Login</button></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- All Cars Section -->
+    <section>
+        <h2 class="section-title">All Cars</h2>
+        <div class="filter-bar">
+            <select id="filterType" onchange="filterCars()">
+                <option value="all">All Types</option>
+                <option value="suv">SUV</option>
+                <option value="sedan">Sedan</option>
+                <option value="sports">Sports</option>
+                <option value="electric">Electric</option>
+                <option value="truck">Truck</option>
+                <option value="luxury">Luxury</option>
+            </select>
+            <select id="sortBy" onchange="filterCars()">
+                <option value="default">Default</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="year">Year: Newest First</option>
+            </select>
+        </div>
+        <div class="cars-grid" id="allCarsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AutoHub. All rights reserved.</p>
+        <p>Premium Car Dealership | Contact: info@autohub.com | Phone: (555) 123-4567</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            displayAllCars();
+            updateCartCount();
+            checkAuth();
+        });
+
+        function filterCars() {
+            const type = document.getElementById('filterType').value;
+            const sort = document.getElementById('sortBy').value;
+            displayAllCars(type, sort);
+        }
+    </script>
+</body>
+</html>
